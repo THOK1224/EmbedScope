@@ -1,0 +1,11 @@
+<device><name>EmbedScope Demo</name><size>32</size><resetValue>0</resetValue><peripherals>
+<peripheral><name>DEMO</name><baseAddress>0x40000000</baseAddress><registers>
+<register><name>CTRL</name><description>模拟配置，可测试位编辑和枚举</description><addressOffset>0</addressOffset><access>read-write</access><fields>
+<field><name>MODE</name><description>运行模式</description><bitOffset>0</bitOffset><bitWidth>2</bitWidth><enumeratedValues>
+<enumeratedValue><name>空闲</name><value>0</value></enumeratedValue><enumeratedValue><name>运行</name><value>1</value></enumeratedValue><enumeratedValue><name>制动</name><value>2</value></enumeratedValue></enumeratedValues></field>
+<field><name>ENABLE</name><description>使能</description><bitRange>[2:2]</bitRange></field>
+<field><name>READY</name><bitRange>[3:3]</bitRange><access>read-only</access></field></fields></register>
+<register><name>EVENT</name><description>单次读取后清零</description><addressOffset>4</addressOffset><access>read-only</access><readAction>clear</readAction></register>
+<register><name>FLAGS</name><addressOffset>8</addressOffset><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues><fields><field><name>DONE</name><bitRange>[0:0]</bitRange></field><field><name>ERR</name><bitRange>[1:1]</bitRange></field></fields></register>
+<register><name>TX</name><addressOffset>12</addressOffset><access>write-only</access></register>
+</registers></peripheral></peripherals></device>
